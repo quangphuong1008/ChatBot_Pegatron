@@ -1,0 +1,437 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\webhookbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\webhookbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\dl\\candidateprofiledl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\dl\\candidateprofiledl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\dl\\repo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\dl\\repo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\supportandmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\supportandmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\controller\\webhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\controller\\webhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\qualitybl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\qualitybl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\controller\\conversationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\controller\\conversationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\dl\\conversationdl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\dl\\conversationdl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\conversationbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\conversationbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\infrastructure\\coreconfigauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\infrastructure\\coreconfigauth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\mediabl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\mediabl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\leadbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\leadbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\internalbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\internalbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\fanpagebl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\fanpagebl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\bl\\customerbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\bl\\customerbl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\dl\\authdl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\dl\\authdl.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\infrastructure\\apifilters.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\infrastructure\\apifilters.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|c:\\users\\admin\\downloads\\social-service\\backend_dotnet\\chatbotpegatron\\chatbotpegatron\\chatbotpegatron\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9FD83F37-A137-46CD-9297-9D55E8A9A7E8}|ChatBotPegatron\\ChatBotPegatron.csproj|solutionrelative:chatbotpegatron\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:137:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:136:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ConversationsController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\ConversationsController.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Controller\\ConversationsController.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\ConversationsController.cs",
+              "RelativeToolTip": "ChatBotPegatron\\Controller\\ConversationsController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAADgvzEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T13:17:25.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ConversationBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\ConversationBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\ConversationBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\ConversationBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\ConversationBL.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAArwBYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:41.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ConversationDL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\ConversationDL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\DL\\ConversationDL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\ConversationDL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\DL\\ConversationDL.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAArwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:28.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WebhookBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\WebhookBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\WebhookBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\WebhookBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\WebhookBL.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAArwLsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:34:21.667Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SupportAndModels.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\SupportAndModels.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\SupportAndModels.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\SupportAndModels.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\SupportAndModels.cs",
+              "ViewState": "AgIAAOkCAAAAAAAAAAAAAOkCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:19:40.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CandidateProfileDL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\CandidateProfileDL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\DL\\CandidateProfileDL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\CandidateProfileDL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\DL\\CandidateProfileDL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:27.083Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Repo.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\Repo.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\DL\\Repo.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\Repo.cs",
+              "RelativeToolTip": "ChatBotPegatron\\DL\\Repo.cs",
+              "ViewState": "AgIAAPYBAAAAAAAAAAAWwAICAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:19:27.764Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WebhookController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\WebhookController.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Controller\\WebhookController.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\WebhookController.cs",
+              "RelativeToolTip": "ChatBotPegatron\\Controller\\WebhookController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAjwCcAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T13:29:10.197Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "QualityBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\QualityBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\QualityBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\QualityBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\QualityBL.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAA6wCMAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T13:29:44.973Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAP4UAAAAAAAAAAAhwBoVAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-04-18T12:51:46.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CoreConfigAuth.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Infrastructure\\CoreConfigAuth.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Infrastructure\\CoreConfigAuth.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Infrastructure\\CoreConfigAuth.cs",
+              "RelativeToolTip": "ChatBotPegatron\\Infrastructure\\CoreConfigAuth.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAxwAwAAACIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:21:31.59Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CustomerBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\CustomerBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\CustomerBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\CustomerBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\CustomerBL.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA9wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:49.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FanpageBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\FanpageBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\FanpageBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\FanpageBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\FanpageBL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:58.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "InternalBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\InternalBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\InternalBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\InternalBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\InternalBL.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:34:11.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "LeadBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\LeadBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\LeadBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\LeadBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\LeadBL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:34:16.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\appsettings.Development.json",
+              "RelativeToolTip": "ChatBotPegatron\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-18T11:46:52.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": ".env.example",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\.env.example",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\.env.example",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\.env.example",
+              "RelativeToolTip": "ChatBotPegatron\\.env.example",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-04-18T11:47:06.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\appsettings.json",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\appsettings.json",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\appsettings.json",
+              "RelativeToolTip": "ChatBotPegatron\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-18T11:23:26.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MediaBL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\MediaBL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\BL\\MediaBL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\BL\\MediaBL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\BL\\MediaBL.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA9wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:34:18.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\AuthController.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Controller\\AuthController.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Controller\\AuthController.cs",
+              "RelativeToolTip": "ChatBotPegatron\\Controller\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:36:40.258Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AuthDL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\AuthDL.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\DL\\AuthDL.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\DL\\AuthDL.cs",
+              "RelativeToolTip": "ChatBotPegatron\\DL\\AuthDL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:25.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ApiFilters.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Infrastructure\\ApiFilters.cs",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Infrastructure\\ApiFilters.cs",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Infrastructure\\ApiFilters.cs",
+              "RelativeToolTip": "ChatBotPegatron\\Infrastructure\\ApiFilters.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:33:17.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "ChatBotPegatron\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\Pages\\Index.cshtml",
+              "RelativeToolTip": "ChatBotPegatron\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:11:16.585Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

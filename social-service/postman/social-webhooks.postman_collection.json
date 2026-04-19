@@ -1,0 +1,352 @@
+{
+  "info": {
+    "_postman_id": "0f8f53a7-3e3e-4c2a-b3c3-8ef9129a4f20",
+    "name": "Social Service Webhooks (FB + Zalo)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Webhook simulation payloads for local backend. Includes rich payload examples for Facebook Messenger and Zalo OA."
+  },
+  "item": [
+    {
+      "name": "Facebook",
+      "item": [
+        {
+          "name": "Verify Challenge (GET /webhook/facebook)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook?hub.mode=subscribe&hub.verify_token={{fb_verify_token}}&hub.challenge=123456",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ],
+              "query": [
+                {
+                  "key": "hub.mode",
+                  "value": "subscribe"
+                },
+                {
+                  "key": "hub.verify_token",
+                  "value": "{{fb_verify_token}}"
+                },
+                {
+                  "key": "hub.challenge",
+                  "value": "123456"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Message Text Event (POST /webhook/facebook)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Hub-Signature-256",
+                "value": "{{fb_signature_sha256}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"{{fb_page_id}}\",\n      \"time\": 1713410000000,\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"{{fb_psid}}\" },\n          \"recipient\": { \"id\": \"{{fb_page_id}}\" },\n          \"timestamp\": 1713410000000,\n          \"message\": {\n            \"mid\": \"m_fb_text_001\",\n            \"seq\": 73,\n            \"text\": \"Chao shop, cho minh xin bang gia lieu trinh\",\n            \"is_echo\": false,\n            \"quick_reply\": {\n              \"payload\": \"GET_PRICE\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ]
+            },
+            "description": "If FACEBOOK_APP_SECRET is empty in backend .env, X-Hub-Signature-256 can be ignored."
+          }
+        },
+        {
+          "name": "Message Image Event (POST /webhook/facebook)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"{{fb_page_id}}\",\n      \"time\": 1713410001000,\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"{{fb_psid}}\" },\n          \"recipient\": { \"id\": \"{{fb_page_id}}\" },\n          \"timestamp\": 1713410001000,\n          \"message\": {\n            \"mid\": \"m_fb_img_001\",\n            \"attachments\": [\n              {\n                \"type\": \"image\",\n                \"payload\": {\n                  \"url\": \"https://images.unsplash.com/photo-1542291026-7eec264c27ff\",\n                  \"is_reusable\": true\n                }\n              }\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Message Audio Event (POST /webhook/facebook)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"{{fb_page_id}}\",\n      \"time\": 1713410002000,\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"{{fb_psid}}\" },\n          \"recipient\": { \"id\": \"{{fb_page_id}}\" },\n          \"timestamp\": 1713410002000,\n          \"message\": {\n            \"mid\": \"m_fb_audio_001\",\n            \"attachments\": [\n              {\n                \"type\": \"audio\",\n                \"payload\": {\n                  \"url\": \"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3\"\n                }\n              }\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Postback Event (full schema sample, backend ignores)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"{{fb_page_id}}\",\n      \"time\": 1713410003000,\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"{{fb_psid}}\" },\n          \"recipient\": { \"id\": \"{{fb_page_id}}\" },\n          \"timestamp\": 1713410003000,\n          \"postback\": {\n            \"title\": \"Get Started\",\n            \"payload\": \"GET_STARTED_PAYLOAD\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delivery Callback (full schema sample, backend ignores)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"{{fb_page_id}}\",\n      \"time\": 1713410004000,\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"{{fb_psid}}\" },\n          \"recipient\": { \"id\": \"{{fb_page_id}}\" },\n          \"delivery\": {\n            \"mids\": [\"m_fb_text_001\"],\n            \"watermark\": 1713410004000,\n            \"seq\": 99\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/facebook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "facebook"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zalo",
+      "item": [
+        {
+          "name": "Verify Challenge (GET /webhook/zalo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/webhook/zalo?verifyToken={{zalo_verify_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "zalo"
+              ],
+              "query": [
+                {
+                  "key": "verifyToken",
+                  "value": "{{zalo_verify_token}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "user_send_text (POST /webhook/zalo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_id\": \"{{zalo_app_id}}\",\n  \"event_name\": \"user_send_text\",\n  \"timestamp\": 1713411000000,\n  \"sender\": {\n    \"id\": \"{{zalo_user_id}}\",\n    \"name\": \"Zalo Demo User\"\n  },\n  \"recipient\": {\n    \"id\": \"{{zalo_oa_id}}\"\n  },\n  \"message\": {\n    \"msg_id\": \"zalo_msg_text_001\",\n    \"text\": \"Cho minh xin thong tin goi dieu tri da\",\n    \"attachments\": []\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/zalo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "zalo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "user_send_image (POST /webhook/zalo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_id\": \"{{zalo_app_id}}\",\n  \"event_name\": \"user_send_image\",\n  \"timestamp\": 1713411001000,\n  \"sender\": {\n    \"id\": \"{{zalo_user_id}}\"\n  },\n  \"recipient\": {\n    \"id\": \"{{zalo_oa_id}}\"\n  },\n  \"message\": {\n    \"msg_id\": \"zalo_msg_img_001\",\n    \"text\": \"\",\n    \"attachments\": [\n      {\n        \"type\": \"image\",\n        \"payload\": {\n          \"url\": \"https://images.unsplash.com/photo-1517841905240-472988babdf9\",\n          \"thumbnail\": \"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300\"\n        }\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/zalo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "zalo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "user_send_audio (POST /webhook/zalo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_id\": \"{{zalo_app_id}}\",\n  \"event_name\": \"user_send_audio\",\n  \"timestamp\": 1713411002000,\n  \"sender\": {\n    \"id\": \"{{zalo_user_id}}\"\n  },\n  \"recipient\": {\n    \"id\": \"{{zalo_oa_id}}\"\n  },\n  \"message\": {\n    \"msg_id\": \"zalo_msg_audio_001\",\n    \"text\": \"\",\n    \"attachments\": [\n      {\n        \"type\": \"audio\",\n        \"payload\": {\n          \"url\": \"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3\",\n          \"duration\": 12\n        }\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/zalo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "zalo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "user_follow_oa (full schema sample, backend ignores)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_id\": \"{{zalo_app_id}}\",\n  \"event_name\": \"user_follow_oa\",\n  \"timestamp\": 1713411003000,\n  \"sender\": {\n    \"id\": \"{{zalo_user_id}}\"\n  },\n  \"recipient\": {\n    \"id\": \"{{zalo_oa_id}}\"\n  },\n  \"message\": {\n    \"text\": \"\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook/zalo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "webhook",
+                "zalo"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:9100"
+    },
+    {
+      "key": "fb_verify_token",
+      "value": "my-verify-token"
+    },
+    {
+      "key": "fb_page_id",
+      "value": "fb_page_1001"
+    },
+    {
+      "key": "fb_psid",
+      "value": "psid_demo_001"
+    },
+    {
+      "key": "fb_signature_sha256",
+      "value": ""
+    },
+    {
+      "key": "zalo_verify_token",
+      "value": "my-zalo-verify-token"
+    },
+    {
+      "key": "zalo_app_id",
+      "value": "zalo_app_demo"
+    },
+    {
+      "key": "zalo_oa_id",
+      "value": "zalo_oa_2001"
+    },
+    {
+      "key": "zalo_user_id",
+      "value": "zalo_user_demo_001"
+    }
+  ]
+}

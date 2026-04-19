@@ -1,0 +1,1 @@
+import{g as e,b as s,d as n,p as t}from"./index-0Mfmvp7y.js";const c=()=>e("/api/fanpages"),f=a=>e(`/api/fanpages/${a}`),o=a=>t("/api/fanpages",a),i=(a,p)=>s(`/api/fanpages/${a}`,p),d=a=>n(`/api/fanpages/${a}`);export{f as a,o as c,d,c as f,i as u};
