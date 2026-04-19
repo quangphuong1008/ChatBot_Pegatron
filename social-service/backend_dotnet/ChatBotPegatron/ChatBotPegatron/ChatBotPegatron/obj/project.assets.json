@@ -469,11 +469,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
+      "projectUniqueName": "D:\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
       "projectName": "ChatBotPegatron",
-      "projectPath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
+      "projectPath": "D:\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\obj\\",
+      "outputPath": "D:\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\DevExpress 23.2\\Components\\Offline Packages",

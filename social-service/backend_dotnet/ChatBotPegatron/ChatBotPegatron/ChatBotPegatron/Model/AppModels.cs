@@ -315,6 +315,9 @@ public sealed class FbMessaging
     [JsonPropertyName("sender")]
     public FbSender Sender { get; set; } = new();
 
+    [JsonPropertyName("recipient")]
+    public FbRecipient Recipient { get; set; } = new();
+
     [JsonPropertyName("message")]
     public FbMessage? Message { get; set; }
 }
@@ -325,10 +328,19 @@ public sealed class FbSender
     public string Id { get; set; } = "";
 }
 
+public sealed class FbRecipient
+{
+    [JsonPropertyName("id")]
+    public string Id { get; set; } = "";
+}
+
 public sealed class FbMessage
 {
     [JsonPropertyName("mid")]
     public string Mid { get; set; } = "";
+
+    [JsonPropertyName("is_echo")]
+    public bool? IsEcho { get; set; }
 
     [JsonPropertyName("text")]
     public string Text { get; set; } = "";

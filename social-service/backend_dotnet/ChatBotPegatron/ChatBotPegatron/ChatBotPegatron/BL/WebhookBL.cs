@@ -81,6 +81,24 @@ public sealed class WebhookBL(
             foreach (var ev in entry.Messaging)
             {
                 if (ev.Message is null) continue;
+
+                var isPageToUser = ev.Message.IsEcho == true ||
+                                   string.Equals(ev.Sender.Id, entry.Id, StringComparison.Ordinal);
+                var customerExternalId = isPageToUser ? ev.Recipient.Id : ev.Sender.Id;
+                if (string.IsNullOrWhiteSpace(customerExternalId)) continue;
+
+                await webhookDL.SaveWebhookPayload(
+                    channel: "messenger",
+                    eventName: "message",
+                    externalPageId: entry.Id,
+                    senderId: customerExternalId,
+                    payloadJson: System.Text.Json.JsonSerializer.Serialize(new
+                    {
+                        role = isPageToUser ? "admin" : "user",
+                        messaging = ev
+                    }),
+                    ct: ct);
+
                 var content = ev.Message.Text ?? "";
                 var msgType = "text";
                 if (ev.Message.Attachments?.Count > 0)
@@ -89,7 +107,15 @@ public sealed class WebhookBL(
                     if (att.Type == "audio") { msgType = "audio"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
                     if (att.Type == "image") { msgType = "image"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
                 }
-                await HandleIncoming(entry.Id, ev.Sender.Id, "messenger", msgType, content, ct);
+                await HandleIncoming(
+                    externalPageId: entry.Id,
+                    customerExternalId: customerExternalId,
+                    channel: "messenger",
+                    msgType: msgType,
+                    content: content,
+                    role: isPageToUser ? "admin" : "user",
+                    forwardToAi: !isPageToUser,
+                    ct: ct);
             }
         }
 
@@ -98,40 +124,94 @@ public sealed class WebhookBL(
 
     public async Task<(bool ok, string? error)> HandleZaloPayload(ZaloPayload payload, CancellationToken ct)
     {
-        // Chỉ xử lý các event có nội dung tin nhắn.
-        if (payload.EventName is not ("user_send_text" or "user_send_image" or "user_send_audio"))
+        // Xử lý cả 2 chiều user/page cho Zalo, miễn là có message.
+        var senderId = payload.Sender.Id?.Trim() ?? "";
+        var recipientId = payload.Recipient.Id?.Trim() ?? "";
+        if (string.IsNullOrWhiteSpace(senderId) || string.IsNullOrWhiteSpace(recipientId))
         {
             return (true, null);
         }
+
+        await webhookDL.SaveWebhookPayload(
+            channel: "zalo",
+            eventName: payload.EventName,
+            externalPageId: recipientId,
+            senderId: senderId,
+            payloadJson: System.Text.Json.JsonSerializer.Serialize(payload),
+            ct: ct);
 
         var content = payload.Message.Text ?? "";
         var msgType = "text";
         if (payload.Message.Attachments?.Count > 0)
         {
             var att = payload.Message.Attachments[0];
-            if (payload.EventName == "user_send_image") { msgType = "image"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
-            if (payload.EventName == "user_send_audio") { msgType = "audio"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
+            if (att.Type == "image") { msgType = "image"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
+            if (att.Type == "audio") { msgType = "audio"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
         }
 
-        await HandleIncoming(payload.Recipient.Id, payload.Sender.Id, "zalo", msgType, content, ct);
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return (true, null);
+        }
+
+        // Zalo không đảm bảo chiều cố định, nên resolve pageId bằng DB:
+        // ưu tiên recipient là page, nếu không có thì sender là page.
+        var pageAsRecipient = await fanpageDL.GetByPageId(recipientId, ct);
+        var pageAsSender = pageAsRecipient is null ? await fanpageDL.GetByPageId(senderId, ct) : null;
+
+        if (pageAsRecipient is not null)
+        {
+            await HandleIncoming(
+                externalPageId: recipientId,
+                customerExternalId: senderId,
+                channel: "zalo",
+                msgType: msgType,
+                content: content,
+                role: "user",
+                forwardToAi: true,
+                ct: ct);
+            return (true, null);
+        }
+
+        if (pageAsSender is not null)
+        {
+            await HandleIncoming(
+                externalPageId: senderId,
+                customerExternalId: recipientId,
+                channel: "zalo",
+                msgType: msgType,
+                content: content,
+                role: "admin",
+                forwardToAi: false,
+                ct: ct);
+        }
+
         return (true, null);
     }
 
-    private async Task HandleIncoming(string externalPageId, string senderId, string channel, string msgType, string content, CancellationToken ct)
+    private async Task HandleIncoming(
+        string externalPageId,
+        string customerExternalId,
+        string channel,
+        string msgType,
+        string content,
+        string role,
+        bool forwardToAi,
+        CancellationToken ct)
     {
         // Resolve externalPageId -> fanpage nội bộ.
         var fanpage = await fanpageDL.GetByPageId(externalPageId, ct);
         if (fanpage is null) return;
 
         // Upsert customer + candidate profile + conversation.
-        var customer = await customerDL.Upsert(fanpage.Id, senderId, channel, ct);
-        await candidateProfileDL.Ensure(customer.Id, fanpage.Id, channel, senderId, customer.Name, ct);
+        var customer = await customerDL.Upsert(fanpage.Id, customerExternalId, channel, ct);
+        await candidateProfileDL.Ensure(customer.Id, fanpage.Id, channel, customerExternalId, customer.Name, ct);
 
         var conv = await conversationDL.Upsert(customer.Id, fanpage.Id, channel, ct);
         var mediaUrl = msgType is "image" or "audio" ? content : "";
-        await messageDL.Insert(conv.Id, "user", msgType, content, mediaUrl, ct);
+        await messageDL.Insert(conv.Id, role, msgType, content, mediaUrl, ct);
 
-        if (msgType == "text")
+        if (role == "user" && msgType == "text")
         {
             // Trích xuất số điện thoại từ tin nhắn text.
             var phone = ExtractPhoneNumber(content);
@@ -142,7 +222,7 @@ public sealed class WebhookBL(
             }
         }
 
-        if (channel == "zalo" && msgType == "image")
+        if (role == "user" && channel == "zalo" && msgType == "image")
         {
             // Với ảnh Zalo: thử detect CCCD qua AI service.
             var idCard = await webhookDL.DetectIdCard(content, ct);
@@ -151,6 +231,8 @@ public sealed class WebhookBL(
                 await candidateProfileDL.UpdateIdCard(customer.Id, content, idCard, ct);
             }
         }
+
+        if (!forwardToAi) return;
 
         try
         {

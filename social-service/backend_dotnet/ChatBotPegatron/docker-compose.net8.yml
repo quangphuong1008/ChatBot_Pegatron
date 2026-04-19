@@ -1,0 +1,36 @@
+name: chatbot-pegatron-net8
+
+services:
+  pegatron-auth:
+    image: pegatron-auth:v1
+    container_name: pegatron-auth
+    restart: unless-stopped
+    environment:
+      AppConfig__Port: "2203"
+      AppConfig__PostgresDsn: Host=160.30.137.35;Port=5432;Database=${POSTGRES_DB:-social_service};Username=${POSTGRES_USER:-nmquang};Password=${POSTGRES_PASSWORD:-12345678@Abc}
+      AppConfig__CorsOrigins: ${AUTH_CORS_ORIGINS:-http://localhost:5400,http://localhost:9100}
+      AppConfig__DefaultReturnUrl: ${AUTH_DEFAULT_RETURN_URL:-http://localhost:5400/auth/callback}
+      AppConfig__DefaultUserEmail: ${AUTH_DEFAULT_USER_EMAIL:-admin@local.dev}
+      AppConfig__DefaultUserName: ${AUTH_DEFAULT_USER_NAME:-Local Admin}
+      AppConfig__SsoTicketTtlSeconds: ${AUTH_SSO_TICKET_TTL_SECONDS:-180}
+    ports:
+      - "${AUTH_HOST_PORT:-2203}:2203"
+
+  chatbot-pegatron:
+    image: chatbot-pegatron:v1
+    restart: unless-stopped
+    environment:
+      AppConfig__Port: "1008"
+      AppConfig__PostgresDsn: Host=160.30.137.35;Port=5432;Database=${POSTGRES_DB:-social_service};Username=${POSTGRES_USER:-nmquang};Password=${POSTGRES_PASSWORD:-12345678@Abc}
+      AppConfig__JwtSecret: ${JWT_SECRET:-social-dev-secret-change-in-prod}
+      AppConfig__CoreApiUrl: http://pegatron-auth:2203
+      AppConfig__CorsOrigins: ${CHATBOT_CORS_ORIGINS:-http://localhost:5400}
+      AppConfig__FacebookAppSecret: ${FACEBOOK_APP_SECRET:-}
+      AppConfig__FacebookVerifyToken: ${FACEBOOK_VERIFY_TOKEN:-my-verify-token}
+      AppConfig__ZaloAppSecret: ${ZALO_APP_SECRET:-}
+      AppConfig__ZaloVerifyToken: ${ZALO_VERIFY_TOKEN:-my-zalo-verify-token}
+      AppConfig__AiServiceUrl: ${AI_SERVICE_URL:-http://host.docker.internal:8200}
+      AppConfig__InternalApiKey: ${INTERNAL_API_KEY:-change-this-secret-key}
+      AppConfig__WebhookPayloadLoggingEnabled: ${WEBHOOK_PAYLOAD_LOGGING_ENABLED:-true}
+    ports:
+      - "${CHATBOT_HOST_PORT:-1008}:1008"

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ChatBotPegatron\\ChatBotPegatron.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "..\\Pegatron.Auth\\Pegatron.Auth.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

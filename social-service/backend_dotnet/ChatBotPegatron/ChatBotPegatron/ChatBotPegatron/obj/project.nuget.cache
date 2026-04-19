@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ymUMbUnPy6o=",
+  "dgSpecHash": "XCIFudOCJnE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
+  "projectFilePath": "D:\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\cronos\\0.11.1\\cronos.0.11.1.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\dapper\\2.1.66\\dapper.2.1.66.nupkg.sha512",

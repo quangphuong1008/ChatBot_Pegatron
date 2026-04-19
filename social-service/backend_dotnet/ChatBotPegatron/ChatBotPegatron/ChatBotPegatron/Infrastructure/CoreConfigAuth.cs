@@ -10,7 +10,7 @@ namespace ChatBotPegatron.Infrastructure;
 public sealed class AppConfig
 {
     public string Port { get; init; } = "1008";
-    public string PostgresDsn { get; init; } = "Host=localhost;Port=5432;Database=social_service;Username=postgres;Password=12345678@Abc";
+    public string PostgresDsn { get; init; } = "Host=160.30.137.35;Port=5433;Database=social_service;Username=nmquang;Password=12345678@Abc";
     public string JwtSecret { get; init; } = "social-dev-secret";
     public string CoreApiUrl { get; init; } = "http://localhost:2203";
     public string CorsOrigins { get; init; } = "http://localhost:5400";
@@ -20,6 +20,7 @@ public sealed class AppConfig
     public string ZaloVerifyToken { get; init; } = "my-zalo-verify-token";
     public string AiServiceUrl { get; init; } = "http://localhost:8200";
     public string InternalApiKey { get; init; } = "";
+    public bool WebhookPayloadLoggingEnabled { get; init; } = false;
 }
 
 /// <summary>
