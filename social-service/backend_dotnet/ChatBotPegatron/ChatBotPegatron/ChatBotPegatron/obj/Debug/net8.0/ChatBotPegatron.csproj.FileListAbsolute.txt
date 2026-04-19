@@ -1,62 +1,40 @@
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.csproj.AssemblyReference.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.AssemblyInfoInputs.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.AssemblyInfo.cs
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.csproj.CoreCompileInputs.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.RazorAssemblyInfo.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.RazorAssemblyInfo.cs
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\appsettings.Development.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\appsettings.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.staticwebassets.runtime.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.staticwebassets.endpoints.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.exe
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.deps.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.runtimeconfig.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.pdb
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Cronos.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Dapper.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Npgsql.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\bundle\ChatBotPegatron.styles.css
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\projectbundle\ChatBotPegatron.bundle.scp.css
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.json.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.development.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotP.6ACF0251.Up2Date
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\refint\ChatBotPegatron.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.pdb
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.genruntimeconfig.cache
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ref\ChatBotPegatron.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\appsettings.Development.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\appsettings.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.staticwebassets.runtime.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.staticwebassets.endpoints.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.exe
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.deps.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.runtimeconfig.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\ChatBotPegatron.pdb
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Cronos.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Dapper.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Microsoft.IdentityModel.Abstractions.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Microsoft.IdentityModel.Logging.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Microsoft.IdentityModel.Tokens.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\Npgsql.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\_build_check\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\appsettings.Development.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\appsettings.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\ChatBotPegatron.deps.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\ChatBotPegatron.runtimeconfig.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\ChatBotPegatron.staticwebassets.endpoints.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\_build_check\ChatBotPegatron.staticwebassets.runtime.json
-C:\Users\Admin\Downloads\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\appsettings.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.staticwebassets.runtime.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.staticwebassets.endpoints.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.exe
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.deps.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.runtimeconfig.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\ChatBotPegatron.pdb
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Cronos.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Dapper.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\Npgsql.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.csproj.AssemblyReference.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.AssemblyInfo.cs
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.RazorAssemblyInfo.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.RazorAssemblyInfo.cs
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.sourcelink.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\bundle\ChatBotPegatron.styles.css
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\scopedcss\projectbundle\ChatBotPegatron.bundle.scp.css
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotP.6ACF0251.Up2Date
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\refint\ChatBotPegatron.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.pdb
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ChatBotPegatron.genruntimeconfig.cache
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\ref\ChatBotPegatron.dll
+C:\Users\Admin\Desktop\ChatBot Pegatron\ChatBot_Pegatron\social-service\backend_dotnet\ChatBotPegatron\ChatBotPegatron\ChatBotPegatron\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

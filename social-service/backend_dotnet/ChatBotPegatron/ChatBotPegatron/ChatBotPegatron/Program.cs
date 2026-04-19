@@ -63,6 +63,13 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var webhookDL = scope.ServiceProvider.GetRequiredService<IWebhookDL>();
+    await webhookDL.EnsureWebhookPayloadStore();
+}
+
 app.UseCors();
 
 app.MapGet("/health", () => Results.Json(new { status = "ok" }));
