@@ -81,6 +81,14 @@ public sealed class WebhookBL(
             foreach (var ev in entry.Messaging)
             {
                 if (ev.Message is null) continue;
+                await webhookDL.SaveWebhookPayload(
+                    channel: "messenger",
+                    eventName: "message",
+                    externalPageId: entry.Id,
+                    senderId: ev.Sender.Id,
+                    payloadJson: System.Text.Json.JsonSerializer.Serialize(ev),
+                    ct: ct);
+
                 var content = ev.Message.Text ?? "";
                 var msgType = "text";
                 if (ev.Message.Attachments?.Count > 0)
@@ -103,6 +111,14 @@ public sealed class WebhookBL(
         {
             return (true, null);
         }
+
+        await webhookDL.SaveWebhookPayload(
+            channel: "zalo",
+            eventName: payload.EventName,
+            externalPageId: payload.Recipient.Id,
+            senderId: payload.Sender.Id,
+            payloadJson: System.Text.Json.JsonSerializer.Serialize(payload),
+            ct: ct);
 
         var content = payload.Message.Text ?? "";
         var msgType = "text";

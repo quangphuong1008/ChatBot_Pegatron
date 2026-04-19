@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "8hMM4WXD8Vg=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\Pegatron.Auth\\Pegatron.Auth.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\dapper\\2.1.66\\dapper.2.1.66.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\npgsql\\8.0.7\\npgsql.8.0.7.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -512,6 +512,41 @@ public static class Repo
             UPDATE candidate_profiles SET contact_phone=@phone, phone_detected=TRUE, updated_at=@now WHERE customer_id=@customerId
             """, new { customerId, phone, now = DateTime.UtcNow });
 
+    public static Task EnsureWebhookPayloadStore(IDbConnection db) =>
+        db.ExecuteAsync(
+            """
+            CREATE TABLE IF NOT EXISTS webhook_incoming_payloads (
+                id UUID PRIMARY KEY,
+                channel VARCHAR(32) NOT NULL,
+                event_name VARCHAR(100) NOT NULL,
+                external_page_id VARCHAR(255) NOT NULL,
+                sender_id VARCHAR(255) NOT NULL,
+                payload_json JSONB NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_webhook_payloads_channel_created
+                ON webhook_incoming_payloads(channel, created_at DESC);
+            """
+        );
+
+    public static Task SaveWebhookPayload(IDbConnection db, string channel, string eventName, string externalPageId, string senderId, string payloadJson) =>
+        db.ExecuteAsync(
+            """
+            INSERT INTO webhook_incoming_payloads
+            (id, channel, event_name, external_page_id, sender_id, payload_json, created_at)
+            VALUES (@id, @channel, @eventName, @externalPageId, @senderId, @payloadJson::jsonb, @createdAt)
+            """,
+            new
+            {
+                id = Guid.NewGuid(),
+                channel,
+                eventName,
+                externalPageId,
+                senderId,
+                payloadJson,
+                createdAt = DateTime.UtcNow
+            });
+
     public static Task UpdateCandidateIdCard(IDbConnection db, string customerId, string imageUrl, IdCardInfo info) =>
         db.ExecuteAsync(
             """

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj": {}
+    "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj": {
+    "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
         "projectName": "ChatBotPegatron",
-        "projectPath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Downloads\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\obj\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\ChatBot Pegatron\\ChatBot_Pegatron\\social-service\\backend_dotnet\\ChatBotPegatron\\ChatBotPegatron\\ChatBotPegatron\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\DevExpress 23.2\\Components\\Offline Packages",
