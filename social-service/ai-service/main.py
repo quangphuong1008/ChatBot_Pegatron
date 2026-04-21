@@ -3,8 +3,7 @@ Entry point của AI service (FastAPI).
 
 Các endpoint chính:
 - GET /health: kiểm tra service còn sống.
-- POST /process: nhận từng tin nhắn từ backend Go, nhưng xử lý theo lô
-  sau khoảng im lặng (debounce) để trả lời tự nhiên hơn.
+- POST /process: nhận message và trả về câu trả lời AI ngay trong response.
 """
 
 import logging
@@ -14,16 +13,16 @@ import uvicorn
 from fastapi import FastAPI, HTTPException
 
 from app.config import get_settings
-from app.debounce import push
 from app.embeddings import embed_text
 from app.id_card_analyzer import analyze_id_card
+from app.model_factory import build_chat_model, build_embedding_model
 from app.models import (
     EmbeddingTextRequest,
     IDCardAnalyzeRequest,
     ProcessRequest,
     RAGUpsertRequest,
 )
-from app.processor import handle
+from app.processor import generate_reply_from_prompt
 from app.rag import upsert_postgres_chunks
 
 logging.basicConfig(
@@ -37,6 +36,9 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     # Chạy khi app khởi động/tắt, tương tự Startup/Shutdown trong ASP.NET.
     s = get_settings()
+    # Fail fast: kiểm tra cấu hình model/provider ngay khi boot.
+    build_chat_model(s)
+    build_embedding_model(s)
     logger.info(
         "AI service starting  port=%d  debounce=%.1fs  llm=%s/%s  embedding=%s/%s  rag=%s",
         s.PORT,
@@ -63,27 +65,21 @@ def health():
 @app.post("/process")
 async def process(req: ProcessRequest):
     """
-    Được backend Go gọi cho mỗi tin nhắn đến.
-    API trả về ngay (queued), còn xử lý thật sẽ diễn ra sau debounce window.
+    Được chatbot service gọi cho mỗi tin nhắn đến.
+    API xử lý đồng bộ và trả về câu trả lời AI.
     """
-    s = get_settings()
-
-    # Chuẩn hóa payload tin nhắn trước khi đưa vào buffer.
-    message = {"type": req.messageType, "content": req.content}
-
-    context = {
-        "customer_id": req.customerId,
-        "customer_name": req.customerName,
-        "fanpage_id": req.fanpageId,            # UUID nội bộ
-        "external_page_id": req.externalPageId,  # page_id thật (FB/Zalo OA)
-        "channel": req.channel,
-        "sender_id": req.senderId,
-    }
-
-    # Đẩy tin nhắn vào debounce buffer theo conversation_id.
-    await push(req.conversationId, message, context, handle, delay=s.DEBOUNCE_SECONDS)
-
-    return {"status": "queued", "conversationId": req.conversationId}
+    # AI service does not build prompt. Backend must provide req.prompt.
+    try:
+        result = generate_reply_from_prompt(req, get_settings())
+        return {
+            "status": "ok",
+            "conversationId": req.conversationId,
+            "response": result.get("response", ""),
+            "detectedPhone": result.get("detectedPhone", ""),
+            "error": result.get("error", ""),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/analyze/id-card")

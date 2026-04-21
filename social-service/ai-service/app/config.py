@@ -19,8 +19,8 @@ class Settings(BaseSettings):
     INTERNAL_API_KEY: str = ""
 
     # Chọn LLM cho bước generate.
-    LLM_PROVIDER: str = "anthropic"  # anthropic | openai | gemini | deepseek
-    LLM_MODEL: str = "claude-sonnet-4-6"
+    LLM_PROVIDER: str = "openai"  # anthropic | openai | gemini | deepseek
+    LLM_MODEL: str = "gpt-4o-mini"
     LLM_TEMPERATURE: float = 0.4
 
     # Claude / Anthropic.
@@ -72,6 +72,7 @@ class Settings(BaseSettings):
 
     # JSON map: {"pageId": "EAATOKEN..."}
     FB_PAGE_TOKENS: str = "{}"
+    SOCIAL_OUTBOUND_ENABLED: bool = True
 
     # Tự đọc từ file .env trong thư mục project.
     model_config = {"env_file": ".env"}

@@ -18,7 +18,9 @@ public sealed class AppConfig
     public string FacebookVerifyToken { get; init; } = "my-verify-token";
     public string ZaloAppSecret { get; init; } = "";
     public string ZaloVerifyToken { get; init; } = "my-zalo-verify-token";
+    public bool SocialOutboundEnabled { get; init; } = true;
     public string AiServiceUrl { get; init; } = "http://localhost:8200";
+    public bool AiContextFromBackend { get; init; } = true;
     public string InternalApiKey { get; init; } = "";
     public bool WebhookPayloadLoggingEnabled { get; init; } = false;
 }

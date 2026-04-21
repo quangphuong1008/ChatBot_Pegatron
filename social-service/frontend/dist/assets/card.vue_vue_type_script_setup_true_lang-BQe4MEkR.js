@@ -1,1 +1,0 @@
-import{c as a}from"./toast.vue_vue_type_style_index_0_scoped_cd17131b_lang-CIYu104G.js";import{d as o,c as n,n as c,h as t,i as d,e as l}from"./index-BitI2-U1.js";const i=o({__name:"card",props:{class:{}},setup(s){const e=s;return(r,m)=>(l(),n("div",{class:c(t(a)("rounded-xl border bg-card text-card-foreground shadow-sm",e.class))},[d(r.$slots,"default")],2))}});export{i as _};

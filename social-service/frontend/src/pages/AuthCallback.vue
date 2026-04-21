@@ -14,7 +14,7 @@ import { setAuth } from '@/lib/auth'
 
 const router = useRouter()
 const loading = ref(true)
-const error   = ref('')
+const error = ref('')
 
 onMounted(async () => {
   const params = new URLSearchParams(window.location.search)
@@ -32,16 +32,23 @@ onMounted(async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ticket }),
     })
+
     if (!res.ok) {
-      const payload = await res.json().catch(() => ({}))
-      throw new Error(payload.error ?? `SSO thất bại (HTTP ${res.status})`)
+      const raw = await res.text()
+      let backendError = ''
+      try {
+        backendError = JSON.parse(raw)?.error ?? ''
+      } catch {
+        backendError = raw.trim()
+      }
+      throw new Error(backendError || `SSO thất bại (HTTP ${res.status})`)
     }
 
     const data = await res.json()
     setAuth(data.token, data.user)
     router.replace('/')
   } catch (e: any) {
-    error.value = e.message ?? 'Lỗi xác thực'
+    error.value = e?.message ?? 'Lỗi xác thực'
     loading.value = false
   }
 })

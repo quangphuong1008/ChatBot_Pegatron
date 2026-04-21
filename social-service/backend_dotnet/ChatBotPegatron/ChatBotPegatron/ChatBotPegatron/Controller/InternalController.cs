@@ -35,6 +35,17 @@ public sealed class InternalController(IInternalBL internalBL) : ControllerBase
     }
 
     /// <summary>
+    /// Gửi tin nhắn text ra Facebook Messenger theo page + PSID.
+    /// </summary>
+    [HttpPost("facebook/reply")]
+    public async Task<IActionResult> SendFacebookReply([FromBody] SendFacebookReplyBody body, CancellationToken ct)
+    {
+        var (ok, error, payload) = await internalBL.SendFacebookReply(body, ct);
+        if (!ok) return BadRequest(new { error });
+        return Ok(payload);
+    }
+
+    /// <summary>
     /// Cập nhật hồ sơ khách hàng từ AI enrichment.
     /// </summary>
     [HttpPatch("customers")]

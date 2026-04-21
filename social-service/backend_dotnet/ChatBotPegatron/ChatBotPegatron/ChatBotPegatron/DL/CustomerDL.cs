@@ -13,6 +13,7 @@ public interface ICustomerDL
     Task<Customer> Upsert(string fanpageId, string senderId, string channel, CancellationToken ct);
     Task Update(string id, string name, string phone, string stage, string notes, int leadScore, CancellationToken ct);
     Task UpdatePhoneOnlyWhenEmpty(string customerId, string phone, CancellationToken ct);
+    Task UpdateBasicInfo(string customerId, string name, string avatarUrl, CancellationToken ct);
 }
 
 /// <summary>
@@ -49,5 +50,11 @@ public sealed class CustomerDL(NpgsqlDataSource db) : ICustomerDL
     {
         await using var conn = await db.OpenConnectionAsync(ct);
         await Repo.UpdateCustomerPhone(conn, customerId, phone);
+    }
+
+    public async Task UpdateBasicInfo(string customerId, string name, string avatarUrl, CancellationToken ct)
+    {
+        await using var conn = await db.OpenConnectionAsync(ct);
+        await Repo.UpdateCustomerBasicInfo(conn, customerId, name, avatarUrl);
     }
 }

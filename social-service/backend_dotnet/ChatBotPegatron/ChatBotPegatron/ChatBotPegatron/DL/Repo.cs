@@ -207,6 +207,50 @@ public static class Repo
         return rows.AsList();
     }
 
+    public static Task EnsureConversationSummaryStore(IDbConnection db) =>
+        db.ExecuteAsync(
+            """
+            CREATE TABLE IF NOT EXISTS conversation_summaries (
+                conversation_id VARCHAR(36) PRIMARY KEY,
+                summary_text TEXT NOT NULL DEFAULT '',
+                summary_version INTEGER NOT NULL DEFAULT 1,
+                updated_at TIMESTAMPTZ NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_conv_summaries_updated
+                ON conversation_summaries(updated_at DESC);
+            """
+        );
+
+    public static Task<ConversationSummaryRecord?> GetConversationSummary(IDbConnection db, string conversationId) =>
+        db.QueryFirstOrDefaultAsync<ConversationSummaryRecord>(
+            """
+            SELECT conversation_id AS conversationId,
+                   summary_text AS summaryText,
+                   summary_version AS summaryVersion,
+                   updated_at AS updatedAt
+            FROM conversation_summaries
+            WHERE conversation_id=@conversationId
+            """,
+            new { conversationId });
+
+    public static Task UpsertConversationSummary(IDbConnection db, string conversationId, string summaryText) =>
+        db.ExecuteAsync(
+            """
+            INSERT INTO conversation_summaries (conversation_id, summary_text, summary_version, updated_at)
+            VALUES (@conversationId, @summaryText, 1, @now)
+            ON CONFLICT (conversation_id)
+            DO UPDATE SET
+                summary_text = EXCLUDED.summary_text,
+                summary_version = conversation_summaries.summary_version + 1,
+                updated_at = EXCLUDED.updated_at
+            """,
+            new
+            {
+                conversationId,
+                summaryText,
+                now = DateTime.UtcNow
+            });
+
     public static async Task UpsertLead(IDbConnection db, string customerId, string fanpageId, string convId, string phone)
     {
         var id = await db.QueryFirstOrDefaultAsync<string>("SELECT id FROM leads WHERE customer_id=@customerId", new { customerId });
@@ -585,6 +629,23 @@ public static class Repo
             """
             UPDATE customers SET phone = CASE WHEN phone = '' THEN @phone ELSE phone END, last_seen_at=@now WHERE id=@customerId
             """, new { customerId, phone, now = DateTime.UtcNow });
+
+    public static Task UpdateCustomerBasicInfo(IDbConnection db, string customerId, string name, string avatarUrl) =>
+        db.ExecuteAsync(
+            """
+            UPDATE customers
+            SET name = CASE
+                    WHEN @name = '' THEN name
+                    WHEN name = '' OR name = psid OR name = zalo_id THEN @name
+                    ELSE name
+                END,
+                avatar_url = CASE
+                    WHEN @avatarUrl = '' THEN avatar_url
+                    ELSE @avatarUrl
+                END,
+                last_seen_at = @now
+            WHERE id = @customerId
+            """, new { customerId, name, avatarUrl, now = DateTime.UtcNow });
 
     private const string QualityJobSelect =
         """

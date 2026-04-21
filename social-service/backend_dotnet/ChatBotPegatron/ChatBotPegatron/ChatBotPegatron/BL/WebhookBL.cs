@@ -4,9 +4,6 @@ using ChatBotPegatron.Infrastructure;
 
 namespace ChatBotPegatron.BL;
 
-/// <summary>
-/// Nghiệp vụ webhook từ các kênh chat.
-/// </summary>
 public interface IWebhookBL
 {
     Task<(int status, string body)> VerifyFacebook(HttpContext ctx);
@@ -15,9 +12,6 @@ public interface IWebhookBL
     Task<(bool ok, string? error)> HandleZaloPayload(ZaloPayload payload, CancellationToken ct);
 }
 
-/// <summary>
-/// Triển khai nghiệp vụ xử lý webhook Facebook/Zalo.
-/// </summary>
 public sealed class WebhookBL(
     AppConfig config,
     IWebhookDL webhookDL,
@@ -25,7 +19,8 @@ public sealed class WebhookBL(
     ICustomerDL customerDL,
     IConversationDL conversationDL,
     IMessageDL messageDL,
-    ICandidateProfileDL candidateProfileDL
+    ICandidateProfileDL candidateProfileDL,
+    IChatPromptBuilder promptBuilder
 ) : IWebhookBL
 {
     private static readonly Regex VnPhoneRegex = new(@"(?i)(?:\+?84|0)(?:[0-9][\s\.\-]?){8,10}", RegexOptions.Compiled);
@@ -56,7 +51,6 @@ public sealed class WebhookBL(
 
     public async Task<(bool ok, string? error)> HandleFacebookPayload(string payloadJson, string signature, CancellationToken ct)
     {
-        // Verify chữ ký để đảm bảo payload đúng từ Facebook.
         if (!string.IsNullOrWhiteSpace(config.FacebookAppSecret) &&
             !webhookDL.VerifyHmacSha256(payloadJson, config.FacebookAppSecret, signature, "sha256="))
         {
@@ -72,10 +66,10 @@ public sealed class WebhookBL(
         {
             return (false, "invalid payload");
         }
+
         if (payload is null) return (false, "invalid payload");
         if (payload.Object != "page") return (true, null);
 
-        // Duyệt từng event message để xử lý đồng nhất qua core flow.
         foreach (var entry in payload.Entry)
         {
             foreach (var ev in entry.Messaging)
@@ -92,11 +86,7 @@ public sealed class WebhookBL(
                     eventName: "message",
                     externalPageId: entry.Id,
                     senderId: customerExternalId,
-                    payloadJson: System.Text.Json.JsonSerializer.Serialize(new
-                    {
-                        role = isPageToUser ? "admin" : "user",
-                        messaging = ev
-                    }),
+                    payloadJson: System.Text.Json.JsonSerializer.Serialize(new { messaging = ev }),
                     ct: ct);
 
                 var content = ev.Message.Text ?? "";
@@ -107,6 +97,7 @@ public sealed class WebhookBL(
                     if (att.Type == "audio") { msgType = "audio"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
                     if (att.Type == "image") { msgType = "image"; content = att.Payload?.GetValueOrDefault("url")?.ToString() ?? content; }
                 }
+
                 await HandleIncoming(
                     externalPageId: entry.Id,
                     customerExternalId: customerExternalId,
@@ -124,7 +115,6 @@ public sealed class WebhookBL(
 
     public async Task<(bool ok, string? error)> HandleZaloPayload(ZaloPayload payload, CancellationToken ct)
     {
-        // Xử lý cả 2 chiều user/page cho Zalo, miễn là có message.
         var senderId = payload.Sender.Id?.Trim() ?? "";
         var recipientId = payload.Recipient.Id?.Trim() ?? "";
         if (string.IsNullOrWhiteSpace(senderId) || string.IsNullOrWhiteSpace(recipientId))
@@ -154,8 +144,6 @@ public sealed class WebhookBL(
             return (true, null);
         }
 
-        // Zalo không đảm bảo chiều cố định, nên resolve pageId bằng DB:
-        // ưu tiên recipient là page, nếu không có thì sender là page.
         var pageAsRecipient = await fanpageDL.GetByPageId(recipientId, ct);
         var pageAsSender = pageAsRecipient is null ? await fanpageDL.GetByPageId(senderId, ct) : null;
 
@@ -199,12 +187,29 @@ public sealed class WebhookBL(
         bool forwardToAi,
         CancellationToken ct)
     {
-        // Resolve externalPageId -> fanpage nội bộ.
         var fanpage = await fanpageDL.GetByPageId(externalPageId, ct);
         if (fanpage is null) return;
 
-        // Upsert customer + candidate profile + conversation.
+        var resolvedName = customerExternalId;
+        var resolvedAvatarUrl = "";
+        if (channel == "messenger")
+        {
+            var fbProfile = await webhookDL.GetFacebookUserProfile(fanpage.AccessToken, customerExternalId, ct);
+            if (fbProfile is not null)
+            {
+                resolvedName = BuildFacebookDisplayName(fbProfile, customerExternalId);
+                resolvedAvatarUrl = fbProfile.ProfilePic?.Trim() ?? "";
+            }
+        }
+
         var customer = await customerDL.Upsert(fanpage.Id, customerExternalId, channel, ct);
+        if (!string.IsNullOrWhiteSpace(resolvedName) || !string.IsNullOrWhiteSpace(resolvedAvatarUrl))
+        {
+            await customerDL.UpdateBasicInfo(customer.Id, resolvedName, resolvedAvatarUrl, ct);
+            if (!string.IsNullOrWhiteSpace(resolvedName)) customer.Name = resolvedName;
+            if (!string.IsNullOrWhiteSpace(resolvedAvatarUrl)) customer.AvatarUrl = resolvedAvatarUrl;
+        }
+
         await candidateProfileDL.Ensure(customer.Id, fanpage.Id, channel, customerExternalId, customer.Name, ct);
 
         var conv = await conversationDL.Upsert(customer.Id, fanpage.Id, channel, ct);
@@ -213,7 +218,6 @@ public sealed class WebhookBL(
 
         if (role == "user" && msgType == "text")
         {
-            // Trích xuất số điện thoại từ tin nhắn text.
             var phone = ExtractPhoneNumber(content);
             if (!string.IsNullOrWhiteSpace(phone))
             {
@@ -224,7 +228,6 @@ public sealed class WebhookBL(
 
         if (role == "user" && channel == "zalo" && msgType == "image")
         {
-            // Với ảnh Zalo: thử detect CCCD qua AI service.
             var idCard = await webhookDL.DetectIdCard(content, ct);
             if (idCard is not null)
             {
@@ -236,34 +239,136 @@ public sealed class WebhookBL(
 
         try
         {
-            // Forward dữ liệu sang AI service để sinh phản hồi tự động.
-            await webhookDL.ForwardToAi(new
+            var senderId = channel == "zalo" ? customer.ZaloId : customer.Psid;
+            var history = await messageDL.List(conv.Id, 500, 0, ct);
+            var summaryRecord = await conversationDL.GetSummary(conv.Id, ct);
+            var summaryText = promptBuilder.BuildConversationSummary(summaryRecord?.SummaryText ?? "", history);
+            await conversationDL.UpsertSummary(conv.Id, summaryText, ct);
+
+            object aiPayload;
+            if (config.AiContextFromBackend)
             {
-                conversationId = conv.Id,
-                customerId = customer.Id,
-                customerName = customer.Name,
-                fanpageId = fanpage.Id,
-                externalPageId,
-                channel,
-                senderId = channel == "zalo" ? customer.ZaloId : customer.Psid,
-                messageType = msgType,
-                content,
-                timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
-            }, ct);
+                var prompt = promptBuilder.BuildPromptForAi(
+                    fanpageName: fanpage.Name,
+                    channel: channel,
+                    summary: summaryText,
+                    history: history,
+                    latestUserMessage: content);
+
+                aiPayload = new
+                {
+                    conversationId = conv.Id,
+                    customerId = customer.Id,
+                    customerName = customer.Name,
+                    fanpageId = fanpage.Id,
+                    externalPageId,
+                    fanpageName = fanpage.Name,
+                    channel,
+                    senderId,
+                    prompt,
+                    summary = summaryText,
+                    history = history.Select(ToAiHistoryItem).ToList(),
+                    latestUserMessage = new AiMessageEnvelope
+                    {
+                        Role = "user",
+                        Type = msgType,
+                        Content = content,
+                        Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                    },
+                    metadata = new { source = "backend_dotnet", contextMode = "history_plus_summary" },
+                    messageType = msgType,
+                    content,
+                    timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                };
+            }
+            else
+            {
+                aiPayload = new
+                {
+                    conversationId = conv.Id,
+                    customerId = customer.Id,
+                    customerName = customer.Name,
+                    fanpageId = fanpage.Id,
+                    externalPageId,
+                    fanpageName = fanpage.Name,
+                    channel,
+                    senderId,
+                    messageType = msgType,
+                    content,
+                    timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                };
+            }
+
+            var aiResp = await webhookDL.ForwardToAi(aiPayload, ct);
+
+            var aiText = aiResp?.Response?.Trim() ?? "";
+            if (string.IsNullOrWhiteSpace(aiText))
+            {
+                return;
+            }
+
+            if (channel == "messenger")
+            {
+                var (sent, _, _) = await webhookDL.SendFacebookTextMessage(
+                    fanpage.AccessToken,
+                    fanpage.PageId,
+                    customerExternalId,
+                    aiText,
+                    ct);
+                if (sent)
+                {
+                    await messageDL.Insert(conv.Id, "bot", "text", aiText, "", ct);
+                }
+            }
+            else
+            {
+                await messageDL.Insert(conv.Id, "bot", "text", aiText, "", ct);
+            }
+
+            var historyAfterReply = await messageDL.List(conv.Id, 500, 0, ct);
+            var refreshedSummary = promptBuilder.BuildConversationSummary(summaryText, historyAfterReply);
+            await conversationDL.UpsertSummary(conv.Id, refreshedSummary, ct);
         }
         catch
         {
         }
     }
 
+    private static AiHistoryItem ToAiHistoryItem(MessageItem item)
+    {
+        var role = item.Role?.Trim().ToLowerInvariant() switch
+        {
+            "bot" => "assistant",
+            "admin" => "assistant",
+            _ => "user"
+        };
+        return new AiHistoryItem
+        {
+            Role = role,
+            Type = string.IsNullOrWhiteSpace(item.Type) ? "text" : item.Type,
+            Content = item.Content ?? "",
+            Timestamp = new DateTimeOffset(DateTime.SpecifyKind(item.SentAt, DateTimeKind.Utc)).ToUnixTimeSeconds()
+        };
+    }
+
     private static string ExtractPhoneNumber(string text)
     {
-        // Chuẩn hóa về định dạng nội địa (0xxxxxxxxx) trước khi lưu.
         var m = VnPhoneRegex.Match(text);
         if (!m.Success) return "";
         var digits = new string(m.Value.Where(char.IsDigit).ToArray());
         if (digits.StartsWith("0084", StringComparison.Ordinal)) digits = "0" + digits[4..];
         else if (digits.StartsWith("84", StringComparison.Ordinal)) digits = "0" + digits[2..];
         return digits.Length is >= 10 and <= 11 ? digits : "";
+    }
+
+    private static string BuildFacebookDisplayName(FbUserProfile profile, string fallback)
+    {
+        if (!string.IsNullOrWhiteSpace(profile.Name))
+        {
+            return profile.Name.Trim();
+        }
+
+        var composed = $"{profile.FirstName} {profile.LastName}".Trim();
+        return string.IsNullOrWhiteSpace(composed) ? fallback : composed;
     }
 }

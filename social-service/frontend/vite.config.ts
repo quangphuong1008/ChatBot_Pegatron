@@ -13,8 +13,14 @@ export default defineConfig({
   server: {
     port: 5400,
     proxy: {
-      '/api': 'http://localhost:1008',
-      '/webhook': 'http://localhost:1008',
+      '/api': {
+        target: process.env.VITE_DEV_API_PROXY ?? 'http://160.30.137.35:1008',
+        changeOrigin: true,
+      },
+      '/webhook': {
+        target: process.env.VITE_DEV_API_PROXY ?? 'http://160.30.137.35:1008',
+        changeOrigin: true,
+      },
     },
   },
 })

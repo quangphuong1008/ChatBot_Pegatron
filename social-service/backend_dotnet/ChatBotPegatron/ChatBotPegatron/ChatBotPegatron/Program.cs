@@ -42,6 +42,7 @@ builder.Services.AddScoped<IStatsBL, StatsBL>();
 builder.Services.AddScoped<IQualityBL, QualityBL>();
 builder.Services.AddScoped<IInternalBL, InternalBL>();
 builder.Services.AddScoped<IWebhookBL, WebhookBL>();
+builder.Services.AddScoped<IChatPromptBuilder, ChatPromptBuilder>();
 
 builder.Services.AddScoped<JwtAuthorizeFilter>();
 builder.Services.AddScoped<InternalApiKeyActionFilter>();
@@ -67,7 +68,9 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var webhookDL = scope.ServiceProvider.GetRequiredService<IWebhookDL>();
+    var conversationDL = scope.ServiceProvider.GetRequiredService<IConversationDL>();
     await webhookDL.EnsureWebhookPayloadStore();
+    await conversationDL.EnsureSummaryStore(CancellationToken.None);
 }
 
 app.UseCors();

@@ -10,6 +10,7 @@ public interface IInternalBL
     Task<(bool ok, string? error)> LogMessage(LogBotMessageBody body, CancellationToken ct);
     Task<(bool ok, string? error)> CreateLead(CreateLeadBody body, CancellationToken ct);
     Task<(bool ok, string? error)> UpdateCustomer(UpdateCustomerInternalBody body, CancellationToken ct);
+    Task<(bool ok, string? error, object? payload)> SendFacebookReply(SendFacebookReplyBody body, CancellationToken ct);
     Task<Fanpage?> GetFanpageConfig(string pageId, CancellationToken ct);
     Task<Customer> LookupCustomer(string fanpageId, string psid, string zaloId, CancellationToken ct);
 }
@@ -17,7 +18,14 @@ public interface IInternalBL
 /// <summary>
 /// Triển khai nghiệp vụ internal API.
 /// </summary>
-public sealed class InternalBL(IInternalDL internalDL) : IInternalBL
+public sealed class InternalBL(
+    IInternalDL internalDL,
+    IFanpageDL fanpageDL,
+    IWebhookDL webhookDL,
+    ICustomerDL customerDL,
+    IConversationDL conversationDL,
+    IMessageDL messageDL
+) : IInternalBL
 {
     public async Task<(bool ok, string? error)> LogMessage(LogBotMessageBody body, CancellationToken ct)
     {
@@ -68,6 +76,58 @@ public sealed class InternalBL(IInternalDL internalDL) : IInternalBL
     }
 
     public Task<Fanpage?> GetFanpageConfig(string pageId, CancellationToken ct) => internalDL.GetFanpageByPageId(pageId, ct);
+
+    public async Task<(bool ok, string? error, object? payload)> SendFacebookReply(SendFacebookReplyBody body, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(body.ExternalPageId) ||
+            string.IsNullOrWhiteSpace(body.RecipientPsid) ||
+            string.IsNullOrWhiteSpace(body.Text))
+        {
+            return (false, "externalPageId, recipientPsid, text required", null);
+        }
+
+        var fanpage = await fanpageDL.GetByPageId(body.ExternalPageId, ct);
+        if (fanpage is null)
+        {
+            return (false, "fanpage not found", null);
+        }
+
+        var (okSend, sendError, sendPayload) = await webhookDL.SendFacebookTextMessage(
+            fanpage.AccessToken,
+            fanpage.PageId,
+            body.RecipientPsid.Trim(),
+            body.Text.Trim(),
+            ct);
+
+        if (!okSend)
+        {
+            return (false, sendError ?? "send failed", null);
+        }
+
+        var customer = await customerDL.Upsert(fanpage.Id, body.RecipientPsid.Trim(), "messenger", ct);
+        Conversation conv;
+        if (!string.IsNullOrWhiteSpace(body.ConversationId))
+        {
+            var existingConv = await conversationDL.Get(body.ConversationId.Trim(), ct);
+            conv = existingConv is not null
+                ? existingConv
+                : await conversationDL.Upsert(customer.Id, fanpage.Id, "messenger", ct);
+        }
+        else
+        {
+            conv = await conversationDL.Upsert(customer.Id, fanpage.Id, "messenger", ct);
+        }
+
+        var role = string.IsNullOrWhiteSpace(body.Role) ? "bot" : body.Role.Trim();
+        await messageDL.Insert(conv.Id, role, "text", body.Text.Trim(), "", ct);
+
+        return (true, null, new
+        {
+            conversationId = conv.Id,
+            recipientPsid = body.RecipientPsid.Trim(),
+            facebook = sendPayload
+        });
+    }
 
     public Task<Customer> LookupCustomer(string fanpageId, string psid, string zaloId, CancellationToken ct)
     {

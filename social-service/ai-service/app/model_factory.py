@@ -16,18 +16,61 @@ def _norm(name: str) -> str:
     return (name or "").strip().lower()
 
 
+def _contains_any(text: str, markers: tuple[str, ...]) -> bool:
+    normalized = (text or "").strip().lower()
+    return any(marker in normalized for marker in markers)
+
+
+def _validate_chat_model_for_provider(provider: str, model: str) -> None:
+    """
+    Chặn cấu hình sai phổ biến khi đổi provider nhưng quên đổi model.
+    Ví dụ: LLM_PROVIDER=openai nhưng LLM_MODEL=claude-sonnet-4-6.
+    """
+    if provider == "openai" and _contains_any(model, ("claude", "gemini", "deepseek")):
+        raise ValueError(f"LLM_MODEL '{model}' is not valid for LLM_PROVIDER=openai")
+    if provider == "anthropic" and _contains_any(model, ("gpt-", "gemini", "deepseek")):
+        raise ValueError(f"LLM_MODEL '{model}' is not valid for LLM_PROVIDER=anthropic")
+    if provider == "gemini" and _contains_any(model, ("gpt-", "claude", "deepseek")):
+        raise ValueError(f"LLM_MODEL '{model}' is not valid for LLM_PROVIDER=gemini")
+    if provider == "deepseek" and _contains_any(model, ("gpt-", "claude", "gemini")):
+        raise ValueError(f"LLM_MODEL '{model}' is not valid for LLM_PROVIDER=deepseek")
+
+
+def _validate_embedding_model_for_provider(provider: str, model: str) -> None:
+    if provider == "openai" and _contains_any(model, ("gemini", "deepseek")):
+        raise ValueError(
+            f"EMBEDDING_MODEL '{model}' is not valid for EMBEDDING_PROVIDER=openai"
+        )
+    if provider == "gemini" and _contains_any(model, ("text-embedding-3", "deepseek")):
+        raise ValueError(
+            f"EMBEDDING_MODEL '{model}' is not valid for EMBEDDING_PROVIDER=gemini"
+        )
+    if provider == "deepseek" and _contains_any(model, ("text-embedding-3", "gemini")):
+        raise ValueError(
+            f"EMBEDDING_MODEL '{model}' is not valid for EMBEDDING_PROVIDER=deepseek"
+        )
+
+
 def _chat_provider_and_model(settings: Settings) -> tuple[str, str]:
     provider = _norm(settings.LLM_PROVIDER) or "anthropic"
     model = settings.LLM_MODEL.strip() if settings.LLM_MODEL else ""
 
     if provider == "anthropic":
-        return provider, model or settings.CLAUDE_MODEL
+        resolved = model or settings.CLAUDE_MODEL
+        _validate_chat_model_for_provider(provider, resolved)
+        return provider, resolved
     if provider == "openai":
-        return provider, model or "gpt-4o-mini"
+        resolved = model or "gpt-4o-mini"
+        _validate_chat_model_for_provider(provider, resolved)
+        return provider, resolved
     if provider == "gemini":
-        return provider, model or "gemini-2.5-flash"
+        resolved = model or "gemini-2.5-flash"
+        _validate_chat_model_for_provider(provider, resolved)
+        return provider, resolved
     if provider == "deepseek":
-        return provider, model or settings.DEEPSEEK_MODEL
+        resolved = model or settings.DEEPSEEK_MODEL
+        _validate_chat_model_for_provider(provider, resolved)
+        return provider, resolved
     raise ValueError(f"Unsupported LLM_PROVIDER: {settings.LLM_PROVIDER}")
 
 
@@ -36,11 +79,17 @@ def _embedding_provider_and_model(settings: Settings) -> tuple[str, str]:
     model = settings.EMBEDDING_MODEL.strip() if settings.EMBEDDING_MODEL else ""
 
     if provider == "openai":
-        return provider, model or "text-embedding-3-small"
+        resolved = model or "text-embedding-3-small"
+        _validate_embedding_model_for_provider(provider, resolved)
+        return provider, resolved
     if provider == "gemini":
-        return provider, model or "models/text-embedding-004"
+        resolved = model or "models/text-embedding-004"
+        _validate_embedding_model_for_provider(provider, resolved)
+        return provider, resolved
     if provider == "deepseek":
-        return provider, model or "deepseek-embedding"
+        resolved = model or "deepseek-embedding"
+        _validate_embedding_model_for_provider(provider, resolved)
+        return provider, resolved
     raise ValueError(f"Unsupported EMBEDDING_PROVIDER: {settings.EMBEDDING_PROVIDER}")
 
 

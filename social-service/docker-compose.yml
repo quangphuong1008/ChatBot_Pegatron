@@ -76,7 +76,14 @@ services:
       BACKEND_URL:      http://backend:9100
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?INTERNAL_API_KEY is required}
 
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY is required}
+      LLM_PROVIDER:      ${LLM_PROVIDER:-openai}
+      LLM_MODEL:         ${LLM_MODEL:-gpt-4o-mini}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-openai}
+      EMBEDDING_MODEL:   ${EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_API_KEY:    ${OPENAI_API_KEY:?OPENAI_API_KEY is required}
+      OPENAI_BASE_URL:   ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       CLAUDE_MODEL:      ${CLAUDE_MODEL:-claude-sonnet-4-6}
       MAX_TOKENS:        ${MAX_TOKENS:-1024}
 

@@ -94,3 +94,32 @@ async def update_customer(customer_id: str, data: dict) -> None:
         )
         if r.status_code >= 400:
             logger.warning("update_customer: %s %s", r.status_code, r.text)
+
+
+async def send_facebook_reply(
+    external_page_id: str,
+    recipient_psid: str,
+    text: str,
+    conversation_id: str = "",
+    role: str = "bot",
+) -> bool:
+    """
+    POST /internal/facebook/reply: để backend gửi ra Facebook Messenger.
+    Backend sẽ chịu trách nhiệm gọi Graph API và log message vào hội thoại.
+    """
+    async with httpx.AsyncClient(timeout=10) as c:
+        r = await c.post(
+            f"{_base()}/internal/facebook/reply",
+            json={
+                "externalPageId": external_page_id,
+                "recipientPsid": recipient_psid,
+                "text": text,
+                "conversationId": conversation_id,
+                "role": role,
+            },
+            headers=_headers(),
+        )
+        if r.status_code >= 400:
+            logger.warning("send_facebook_reply: %s %s", r.status_code, r.text)
+            return False
+    return True

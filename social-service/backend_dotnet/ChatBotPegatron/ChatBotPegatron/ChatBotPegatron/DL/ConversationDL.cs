@@ -12,6 +12,9 @@ public interface IConversationDL
     Task<Conversation?> Get(string id, CancellationToken ct);
     Task<Conversation> Upsert(string customerId, string fanpageId, string channel, CancellationToken ct);
     Task SetStatus(string id, string status, bool adminActive, CancellationToken ct);
+    Task EnsureSummaryStore(CancellationToken ct);
+    Task<ConversationSummaryRecord?> GetSummary(string conversationId, CancellationToken ct);
+    Task UpsertSummary(string conversationId, string summaryText, CancellationToken ct);
 }
 
 /// <summary>
@@ -42,5 +45,23 @@ public sealed class ConversationDL(NpgsqlDataSource db) : IConversationDL
     {
         await using var conn = await db.OpenConnectionAsync(ct);
         await Repo.SetConversationStatus(conn, id, status, adminActive);
+    }
+
+    public async Task EnsureSummaryStore(CancellationToken ct)
+    {
+        await using var conn = await db.OpenConnectionAsync(ct);
+        await Repo.EnsureConversationSummaryStore(conn);
+    }
+
+    public async Task<ConversationSummaryRecord?> GetSummary(string conversationId, CancellationToken ct)
+    {
+        await using var conn = await db.OpenConnectionAsync(ct);
+        return await Repo.GetConversationSummary(conn, conversationId);
+    }
+
+    public async Task UpsertSummary(string conversationId, string summaryText, CancellationToken ct)
+    {
+        await using var conn = await db.OpenConnectionAsync(ct);
+        await Repo.UpsertConversationSummary(conn, conversationId, summaryText);
     }
 }

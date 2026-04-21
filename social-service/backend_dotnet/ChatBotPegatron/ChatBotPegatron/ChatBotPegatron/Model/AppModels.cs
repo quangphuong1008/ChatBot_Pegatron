@@ -67,6 +67,15 @@ public sealed class CreateLeadBody
     public string Phone { get; set; } = "";
 }
 
+public sealed class SendFacebookReplyBody
+{
+    public string ExternalPageId { get; set; } = "";
+    public string RecipientPsid { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string? ConversationId { get; set; }
+    public string? Role { get; set; }
+}
+
 public sealed class UpdateCustomerInternalBody
 {
     public string CustomerId { get; set; } = "";
@@ -356,6 +365,63 @@ public sealed class FbAttachment
 
     [JsonPropertyName("payload")]
     public Dictionary<string, object?>? Payload { get; set; }
+}
+
+public sealed class FbUserProfile
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+
+    [JsonPropertyName("first_name")]
+    public string FirstName { get; set; } = "";
+
+    [JsonPropertyName("last_name")]
+    public string LastName { get; set; } = "";
+
+    [JsonPropertyName("profile_pic")]
+    public string ProfilePic { get; set; } = "";
+}
+
+public sealed class FbSendMessageResponse
+{
+    [JsonPropertyName("recipient_id")]
+    public string RecipientId { get; set; } = "";
+
+    [JsonPropertyName("message_id")]
+    public string MessageId { get; set; } = "";
+}
+
+public sealed class AiProcessResponse
+{
+    public string Status { get; set; } = "";
+    public string ConversationId { get; set; } = "";
+    public string Response { get; set; } = "";
+    public string DetectedPhone { get; set; } = "";
+    public string Error { get; set; } = "";
+}
+
+public sealed class AiHistoryItem
+{
+    public string Role { get; set; } = "";
+    public string Type { get; set; } = "text";
+    public string Content { get; set; } = "";
+    public long Timestamp { get; set; }
+}
+
+public sealed class AiMessageEnvelope
+{
+    public string Role { get; set; } = "user";
+    public string Type { get; set; } = "text";
+    public string Content { get; set; } = "";
+    public long Timestamp { get; set; }
+}
+
+public sealed class ConversationSummaryRecord
+{
+    public string ConversationId { get; set; } = "";
+    public string SummaryText { get; set; } = "";
+    public int SummaryVersion { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 
 public sealed class ZaloPayload

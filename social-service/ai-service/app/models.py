@@ -1,6 +1,14 @@
 ﻿"""Định nghĩa schema request/response cho các API endpoint."""
 
 from pydantic import BaseModel
+from pydantic import Field
+
+
+class HistoryItem(BaseModel):
+    role: str = "user"
+    type: str = "text"
+    content: str = ""
+    timestamp: int = 0
 
 
 class ProcessRequest(BaseModel):
@@ -10,11 +18,18 @@ class ProcessRequest(BaseModel):
     customerName: str
     fanpageId: str          # UUID nội bộ trong DB
     externalPageId: str     # page_id thật của Facebook/Zalo OA
+    fanpageName: str = ""
     channel: str            # "messenger" | "zalo"
     senderId: str           # PSID (Messenger) hoặc ZaloID
     messageType: str        # "text" | "audio" | "image"
     content: str
     timestamp: int
+    prompt: str = ""
+    systemPrompt: str = ""
+    summary: str = ""
+    history: list[HistoryItem] = Field(default_factory=list)
+    latestUserMessage: HistoryItem | None = None
+    metadata: dict = Field(default_factory=dict)
 
 
 class IDCardAnalyzeRequest(BaseModel):
@@ -34,7 +49,7 @@ class IDCardAnalyzeResponse(BaseModel):
     dateOfBirth: str = ""    # YYYY-MM-DD
     gender: str = ""
     reason: str = ""
-    raw: dict = {}
+    raw: dict = Field(default_factory=dict)
 
 
 class EmbeddingTextRequest(BaseModel):
@@ -52,7 +67,7 @@ class RAGUpsertItem(BaseModel):
     chunkId: str
     content: str
     namespace: str = "default"
-    metadata: dict = {}
+    metadata: dict = Field(default_factory=dict)
 
 
 class RAGUpsertRequest(BaseModel):

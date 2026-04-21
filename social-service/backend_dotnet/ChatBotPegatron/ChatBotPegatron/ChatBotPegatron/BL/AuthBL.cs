@@ -1,5 +1,6 @@
 using ChatBotPegatron.DL;
 using ChatBotPegatron.Infrastructure;
+using Microsoft.IdentityModel.Tokens;
 
 namespace ChatBotPegatron.BL;
 
@@ -17,7 +18,7 @@ public interface IAuthBL
 /// <summary>
 /// Triển khai nghiệp vụ xác thực.
 /// </summary>
-public sealed class AuthBL(IAuthDL authDL, AuthService authService) : IAuthBL
+public sealed class AuthBL(IAuthDL authDL, AuthService authService, ILogger<AuthBL> logger) : IAuthBL
 {
     public async Task<(bool ok, string? error, object? payload)> SsoLogin(string ticket, CancellationToken ct)
     {
@@ -44,7 +45,21 @@ public sealed class AuthBL(IAuthDL authDL, AuthService authService) : IAuthBL
 
         // Phát hành JWT từ thông tin user đã verify.
         var userId = coreResp.User.Id.ToString();
-        var token = authService.IssueToken(userId, coreResp.User.Email, coreResp.User.Name);
+        string token;
+        try
+        {
+            token = authService.IssueToken(userId, coreResp.User.Email, coreResp.User.Name);
+        }
+        catch (ArgumentException ex)
+        {
+            logger.LogError(ex, "JWT secret configuration is invalid.");
+            return (false, "token issue failed", null);
+        }
+        catch (SecurityTokenException ex)
+        {
+            logger.LogError(ex, "Failed to issue JWT token.");
+            return (false, "token issue failed", null);
+        }
         return (true, null, new
         {
             token,

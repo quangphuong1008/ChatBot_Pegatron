@@ -90,6 +90,14 @@ async def send_response(psid: str, page_id: str, text: str) -> None:
     Gửi tin nhắn text cho PSID theo từng đoạn có delay mô phỏng người thật.
     Nếu không có token cho page thì bỏ qua để không làm vỡ pipeline.
     """
+    if not get_settings().SOCIAL_OUTBOUND_ENABLED:
+        logger.info(
+            "messenger_client: social outbound disabled - skip send (page_id=%s psid=%s)",
+            page_id,
+            psid,
+        )
+        return
+
     token = _get_token(page_id)
     if not token:
         logger.warning("messenger_client: no token for page_id=%s - skipping send", page_id)
@@ -112,6 +120,14 @@ async def send_response(psid: str, page_id: str, text: str) -> None:
 
 async def send_image(psid: str, page_id: str, image_url: str) -> None:
     """Gửi ảnh qua attachment API của Messenger."""
+    if not get_settings().SOCIAL_OUTBOUND_ENABLED:
+        logger.info(
+            "messenger_client: social outbound disabled - skip image send (page_id=%s psid=%s)",
+            page_id,
+            psid,
+        )
+        return
+
     token = _get_token(page_id)
     if not token:
         return

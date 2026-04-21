@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChatBotPegatron")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97deb1983e16d56735dc6bd85a585a28167950a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c667d6b14bcf27132917e9125bdb468cde51c3f9")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChatBotPegatron")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChatBotPegatron")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
